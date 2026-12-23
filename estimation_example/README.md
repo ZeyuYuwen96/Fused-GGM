@@ -18,7 +18,7 @@ Run BIC, the 30 StARS fits, the StARS summary, and the final fit from the reposi
 Rscript estimation_example/run_example.R
 ```
 
-To recalibrate, use `Rscript estimation_example/calibrate.R lambda`, then `Rscript estimation_example/calibrate.R stars-fit ID` for each ID from 1 to 10, then `Rscript estimation_example/calibrate.R stars-summary`, and finally `Rscript estimation_example/run_example.R --calibrated`. To refit using the committed selected tuning without recalibrating, use `Rscript estimation_example/run_example.R --recompute`.
+To recalibrate, use `Rscript estimation_example/calibrate.R lambda`, then `Rscript estimation_example/calibrate.R stars-fit ID` for each ID from 1 to 10, then `Rscript estimation_example/calibrate.R stars-summary`, and finally `Rscript estimation_example/run_example.R --calibrated`. To refit using the committed selected tuning without recalibrating, use `Rscript estimation_example/run_example.R --recompute`. This writes `estimation_example/results/recomputed_recovery_metrics.csv`, checks it against the committed `example_results/recovery_metrics.csv`, and leaves the reference unchanged. A mismatch stops with the recomputed file available for inspection.
 
 ## Selected tuning and observed recovery
 

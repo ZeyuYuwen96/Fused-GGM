@@ -56,14 +56,23 @@ result <- data.frame(component=c("B","Omega"),
   lambda_factor=tuning$lambda_factor,gamma_factor=tuning$gamma_factor,
   round(metrics,4),
   row.names=NULL,check.names=FALSE)
-dir.create(file.path(here,"example_results"),showWarnings=FALSE)
 dir.create(file.path(here,"results"),showWarnings=FALSE)
 output_csv <- if (identical(args,"--calibrated"))
-  file.path(here,"results","calibrated_recovery_metrics.csv") else saved
+  file.path(here,"results","calibrated_recovery_metrics.csv") else
+  file.path(here,"results","recomputed_recovery_metrics.csv")
 write.csv(result,output_csv,row.names=FALSE)
 saveRDS(list(data=d,fit=fit,metrics=result),
   file.path(here,"results",if (identical(args,"--calibrated"))
     "calibrated_fit.rds" else "fit.rds"))
+if (identical(args,"--recompute")) {
+  if (!file.exists(saved)) stop("Missing committed reference metrics: ",saved)
+  reference <- read.csv(saved,check.names=FALSE)
+  comparison <- all.equal(result,reference,tolerance=1e-4)
+  if (!isTRUE(comparison))
+    stop("Recomputed K=10 metrics differ from the committed reference; inspect ",
+         output_csv,". Differences: ",paste(comparison,collapse="; "))
+  cat("Recomputed metrics match the committed reference.\n")
+}
 cat("Fused Stage 1 iterations:",fit$stage1_iter,
     "; Stage 2 iterations:",fit$stage2_iter,"\n")
 print(result,row.names=FALSE)
