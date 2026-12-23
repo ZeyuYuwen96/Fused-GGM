@@ -1,0 +1,2 @@
+"split","lambda_factor","gamma_factor","theta_threshold","rho_omega","B_Omega_reporting_threshold","old_candidate_edges","new_candidate_edges","old_rmsspe","new_rmsspe","B_nonzero_001","old_Omega_nonzero_001","new_Omega_nonzero_001","old_stage2_iterations","new_stage2_iterations","new_stage2_diffOmega","JMMLE_rmsspe","JMMLE_B_nonzero_001","JMMLE_Omega_nonzero_001"
+1,8,0.8,0.005,0.36,0.001,436,482,19.1251489456298,19.0170476975852,0.0117592592592593,0.0922596754057428,0.0997503121098627,199,194,9.94020313113131e-05,20.8080534551362,0.0562962962962963,0.0975031210986267

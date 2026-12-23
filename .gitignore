@@ -1,0 +1,8 @@
+.Rhistory
+tmp/
+results/
+real_data/momspi/results/
+estimation_example/results/
+quick_example/
+README_1222.md
+.DS_Store

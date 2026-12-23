@@ -1,0 +1,2 @@
+"p","q","n","method","alternative_global_row_detection_fraction","null_global_row_rejection_fraction","alternative_entrywise_true_positive_fraction","alternative_observed_fdp","null_observed_fdp","n_alternative","n_null"
+30,60,100,"fused",0.766666666666667,0.0666666666666667,0.826923076923077,0.16504854368932,0,1,1
