@@ -10,8 +10,6 @@ Research code for joint estimation of regression coefficients and residual preci
 
 To fit your own grouped data, use [run_custom_data.R](run_custom_data.R). The three example runners above keep their saved study settings; the custom runner reads matrices you supply and never calls a DGP.
 
-The K=10 tuning selected lambda **3** and gamma **0.3**, the same values used in the earlier fixed-settings pilot. The manuscript uses 20 StARS subsamples, so the 10-subsample result does not establish what 20 subsamples would select. The [K=10 example README](examples/estimation_simulation/README.md) states the design and protocol differences from the manuscript's 30-replicate study.
-
 ## Requirements and installation
 
 R 4.3 and `Matrix`, `foreach`, `grpreg`, `glmnet`, `glasso`, `huge`, and `MASS` are required for fitting. The K=5 run's exact versions are in [package_versions.csv](examples/testing_simulation/example_results/package_versions.csv). Install these packages into your R library, then run:
@@ -30,7 +28,19 @@ Rscript examples/testing_simulation/run_example.R
 Rscript examples/momspi_real_data/run_example.R
 ```
 
-These commands display saved CSVs without fitting. Full fitting can take hours. Scripts resolve paths relative to their own location. Fixed seeds control data and subsamples; package binaries are not pinned, so numerical results may vary slightly by environment.
+These commands display saved CSVs without fitting. Scripts resolve paths relative to their own location.
+
+## Recompute the examples
+
+Run these from the repository root. Full fits can take hours; submit them as separate `sbatch` jobs on a cluster.
+
+```bash
+Rscript examples/estimation_simulation/run_example.R --recompute
+Rscript examples/testing_simulation/run_example.R --recompute
+Rscript examples/momspi_real_data/run_example.R --recompute
+```
+
+The estimation command refits with committed tuning; its README explains independent recalibration. The testing command regenerates all stages, and the MOMS-PI command refits the fixed-settings split. Fixed seeds control data and subsamples, but package binaries are not pinned, so numerical results may vary slightly by environment.
 
 ## Fit your own data
 
@@ -53,16 +63,8 @@ The runner writes `fit.rds` containing `B[p,q,K]` and `Omega[q,q,K]`, plus `fit_
 
 ## Repository layout and provenance
 
-Each example has a `README.md`, `run_example.R`, committed `example_results/`, and an ignored `results/` directory for generated files.
+Each example has a README, runner, committed `example_results/`, and an ignored `results/` directory for generated files. Shared estimation and inference code is in `method.R` and `vendor/`.
 
-| Example | Manuscript role | What is included |
-| --- | --- | --- |
-| [Estimation simulation](examples/estimation_simulation/README.md) | Simulation 1 | K=10 generator, calibration, fit, and recovery metrics |
-| [Testing simulation](examples/testing_simulation/README.md) | Adjacent-change testing | K=5 generator, tuning, inference, and summary tables |
-| [MOMS-PI real data](examples/momspi_real_data/README.md) | Real-data analysis | Processed split, fixed-settings fit, and held-out scoring |
-
-Shared estimation and inference code is in `method.R` and `vendor/`. `run_custom_data.R` fits user-supplied matrices.
-
-The saved K=10 tuning selected lambda **3** and gamma **0.3**. The saved K=5 tuning selected lambda **2.5** and gamma **0.4**. The MOMS-PI fit uses fixed lambda **8** and gamma **0.8**. These are single-example results, not manuscript aggregate tables. The example READMEs document the simulation protocols, saved metrics, and differences from the full manuscript analyses.
+Saved tuning selected lambda **3**, gamma **0.3** for K=10 and lambda **2.5**, gamma **0.4** for K=5. MOMS-PI uses fixed lambda **8**, gamma **0.8**. The example READMEs document protocols, saved metrics, and differences from the manuscript analyses.
 
 The MOMS-PI example starts from processed matrices derived from the publicly available [HMP2Data Bioconductor package](https://bioconductor.org/packages/HMP2Data/), which lists an Artistic-2.0 license. It does not redo OTU selection or variance-stabilizing transformation. Its [README](examples/momspi_real_data/README.md) documents the archived JMMLE comparison and source checksums. No subject identifiers are present in the saved processed matrices.
