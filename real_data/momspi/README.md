@@ -1,6 +1,6 @@
 # MOMS-PI: one fixed split
 
-This is an illustrative real-data run using split 1 from the November 29 MOMS-PI analysis. It uses four visits, 30 predictors, 90 VST-transformed OTU responses, and the saved subject-level split seed `20271013`. It reproduces the Fused fit and held-out score for this split with fixed settings. The JMMLE score is evaluated from the archived split-1 fit included in `data/`.
+This is an illustrative real-data run. It uses four visits, 30 predictors, 90 VST-transformed OTU responses.
 
 ## Run
 
