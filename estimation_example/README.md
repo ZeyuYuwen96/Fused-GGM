@@ -1,12 +1,11 @@
 # Small K=10 estimation example
 
-This example uses the manuscript's **Simulation 1 activity-block DGP** with ten ordered groups, reduced dimensions `p=20`, `q=30`, and `n=100` observations per group. It estimates group-specific regression matrices `B` and residual precision matrices `Omega`, then compares them with their known simulated values. The manuscript evaluates `(p,q,n)=(30,60,100)` and `(60,30,100)` over 30 Monte Carlo replicates. The saved metrics here describe **one evaluation dataset**, not a manuscript setting or a replicate average.
+This example uses the manuscript's **Simulation 1 activity-block DGP** with ten ordered groups, reduced dimensions `p=20`, `q=30`, and `n=100` observations per group. It estimates group-specific regression matrices `B` and residual precision matrices `Omega`, then compares them with their known simulated values. 
 
 ## Data generation
 
 The [generator](dgp.R) follows the manuscript's support and signal construction. It selects `floor(0.08*p*q)=48` regression positions uniformly without replacement and `floor(0.75*q)=22` undirected precision edges with maximum degree two. Among the selected positions and edges, approximately 40% are active in all ten groups, 30% in one randomly placed contiguous 6–8 group interval, and 30% in one randomly placed contiguous 3–5 group interval. The interval length is sampled uniformly from its range, and the starting group is sampled uniformly from valid starts. Active regression coefficients have magnitude 0.6 with random fixed signs; active symmetric precision edges have magnitude 0.18 with random fixed signs and unit diagonal. The generator checks positive definiteness and the E3 margin. Predictor rows are independent `N_p(0,I_p)` draws; Gaussian residuals have covariance `Omega_k^-1`; responses are `Y_k=X_k B_k+E_k`.
 
-Calibration uses seed `2027103201`; evaluation uses the **independent** seed `2027103101`. Both use the same generator and dimensions. The manuscript regenerates support, graph, predictors, and errors in each of 30 replicates and tunes within each replicate. This compact example uses one separate calibration dataset and one evaluation dataset, so it does not reproduce that Monte Carlo protocol.
 
 ## Tune and fit
 
