@@ -1,10 +1,10 @@
 #!/usr/bin/env Rscript
 args <- commandArgs(trailingOnly=TRUE)
 if (length(args)<1L || !(args[1L] %in% c("lambda","stars-fit","stars-summary")))
-  stop("Usage: Rscript estimation_example/calibrate.R lambda|stars-fit ID|stars-summary")
+  stop("Usage: Rscript examples/estimation_simulation/calibrate.R lambda|stars-fit ID|stars-summary")
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1L])
 here <- dirname(normalizePath(script))
-root <- dirname(here)
+root <- dirname(dirname(here))
 out <- file.path(here,"results","calibration")
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 source(file.path(here,"dgp.R"))

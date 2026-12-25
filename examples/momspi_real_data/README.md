@@ -1,17 +1,17 @@
-# MOMS-PI: 
+# MOMS-PI: one fixed split
 
-This is an illustrative real-data run. It uses four visits, 30 predictors, 90 VST-transformed OTU responses.
+This is an illustrative real-data run using split 1 from the November 29 MOMS-PI analysis. It uses four visits, 30 predictors, 90 VST-transformed OTU responses, and the saved subject-level split seed `20271013`. It reproduces the Fused fit and held-out score for this split with fixed settings. The JMMLE score is evaluated from the archived split-1 fit included in `data/`.
 
 ## Run
 
 From the repository root, with the R packages listed in the root README installed:
 
 ```bash
-Rscript real_data/momspi/run_example.R
-Rscript real_data/momspi/run_example.R --recompute
+Rscript examples/momspi_real_data/run_example.R
+Rscript examples/momspi_real_data/run_example.R --recompute
 ```
 
-The first command prints the archived split-1 metric table. The second refits Fused Stage 1 and Stage 2, scores both methods on the same held-out observations, checks the metrics against the archived split-1 row, and prints the recomputed table. It writes its fit and CSV to the ignored `real_data/momspi/results/` folder. The recomputation can take substantial time on one CPU.
+The first command prints the archived split-1 metric table. The second refits Fused Stage 1 and Stage 2, scores both methods on the same held-out observations, checks the metrics against the archived split-1 row, and prints the recomputed table. It writes its fit and CSV to the ignored `examples/momspi_real_data/results/` folder. The recomputation can take substantial time on one CPU.
 
 ## Data
 

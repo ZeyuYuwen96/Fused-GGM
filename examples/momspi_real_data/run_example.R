@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 args <- commandArgs(trailingOnly=TRUE)
 if (length(args)>1L || (length(args)==1L && args[1L]!="--recompute"))
-  stop("Usage: Rscript run_example.R [--recompute]")
+  stop("Usage: Rscript examples/momspi_real_data/run_example.R [--recompute]")
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1L])
 root <- dirname(normalizePath(script))
 expected <- read.csv(file.path(root, "example_results", "archived_split_01.csv"))

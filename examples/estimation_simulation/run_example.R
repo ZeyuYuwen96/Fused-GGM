@@ -1,10 +1,10 @@
 #!/usr/bin/env Rscript
 args <- commandArgs(trailingOnly=TRUE)
 if (length(args)>1L || (length(args)==1L && !(args[1L] %in% c("--recompute", "--calibrated"))))
-  stop("Usage: Rscript estimation_example/run_example.R [--recompute|--calibrated]")
+  stop("Usage: Rscript examples/estimation_simulation/run_example.R [--recompute|--calibrated]")
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1L])
 here <- dirname(normalizePath(script))
-root <- dirname(here)
+root <- dirname(dirname(here))
 saved <- file.path(here,"example_results","recovery_metrics.csv")
 if (!length(args)) {
   if (!file.exists(saved)) stop("Missing saved metrics; run --recompute")

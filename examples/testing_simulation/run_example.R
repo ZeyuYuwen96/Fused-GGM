@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 args <- commandArgs(trailingOnly=TRUE)
 if (length(args)>1L || (length(args)==1L && !(args[1L] %in% c("--run","--recompute"))))
-  stop("Usage: Rscript run_example.R [--run|--recompute]")
+  stop("Usage: Rscript examples/testing_simulation/run_example.R [--run|--recompute]")
 recompute <- length(args)==1L && args[1L]=="--recompute"
 script <- sub("^--file=","",grep("^--file=",commandArgs(FALSE),value=TRUE)[1L])
 root <- dirname(normalizePath(script))

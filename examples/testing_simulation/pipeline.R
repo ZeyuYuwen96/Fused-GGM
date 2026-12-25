@@ -1,9 +1,10 @@
 #!/usr/bin/env Rscript
 args <- commandArgs(trailingOnly=TRUE)
-usage <- "Usage: Rscript pipeline.R generate|lambda|stars-fit|stars-summary|test|summary [argument]"
+usage <- "Usage: Rscript examples/testing_simulation/pipeline.R generate|lambda|stars-fit|stars-summary|test|summary [argument]"
 if (!length(args) || !(args[1] %in% c("generate","lambda","stars-fit","stars-summary","test","summary"))) stop(usage)
 script <- sub("^--file=","",grep("^--file=",commandArgs(FALSE),value=TRUE)[1L])
 root <- dirname(normalizePath(script))
+repo_root <- dirname(dirname(root))
 design_p <- 30L
 design_q <- 60L
 design_n <- 100L
@@ -14,7 +15,7 @@ gamma_grid <- c(.3,.4,.5)
 out <- file.path(root,"results")
 dir.create(out,showWarnings=FALSE,recursive=TRUE)
 source(file.path(root,"dgp.R"))
-source(file.path(root,"method.R"))
+source(file.path(repo_root,"method.R"))
 mode <- args[1]
 calibration_seed <- 2027101101L
 null_seed <- 2027101201L
@@ -53,7 +54,7 @@ if (mode=="generate") {
         "none","\n")
   }
 } else if (mode=="lambda") {
-  load_method(root)
+  load_method(repo_root)
   tab <- lambda_bic(read_calibration(),lambda_grid)
   write.csv(tab,file.path(out,"lambda_trace.csv"),row.names=FALSE)
   choice <- tab[which.min(tab$BIC),,drop=FALSE]
@@ -63,7 +64,7 @@ if (mode=="generate") {
 } else if (mode=="stars-fit") {
   if (length(args)!=2L) stop("stars-fit needs subsample ID 1..",nsamples)
   id <- as.integer(args[2]); if (is.na(id) || !(id %in% seq_len(nsamples))) stop("Invalid ID")
-  load_method(root); d <- read_calibration(); lambda <- selected_lambda()
+  load_method(repo_root); d <- read_calibration(); lambda <- selected_lambda()
   rows_path <- file.path(out,sprintf("stars_rows_%02d.rds",id))
   if (file.exists(rows_path)) {
     rows <- readRDS(rows_path)
@@ -140,7 +141,7 @@ if (mode=="generate") {
   path <- data_path(experiment,seed)
   if (!file.exists(path)) stop("Missing data: ",path)
   d <- readRDS(path); check_testing_k5(d)
-  load_method(root)
+  load_method(repo_root)
   set.seed(seed+10000L)
   lambda <- selected_lambda()
   gamma <- selected_gamma()
