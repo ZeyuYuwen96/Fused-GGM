@@ -9,7 +9,6 @@ Rscript examples/testing_simulation/run_example.R                 # display comm
 Rscript examples/testing_simulation/run_example.R --run           # resume missing local stages
 Rscript examples/testing_simulation/run_example.R --recompute     # regenerate all stages
 Rscript examples/testing_simulation/check_reproduction.R         # compare regenerated and committed CSVs
-Rscript tests/test_fdr_threshold.R   # focused threshold checks
 ```
 
 BIC compares lambda multipliers `{2.5,3,4,5}`. StARS compares gamma multipliers `{0.3,0.4,0.5}` using 10 paired subsamples of 80 observations per group. The same row indices are used for every gamma candidate in a subsample. StARS uses final Stage 2 union precision support and a running-maximum instability cutoff of 0.05. The selected multipliers are lambda **2.5** and gamma **0.4**; see [selected tuning](example_results/selected_tuning.csv) and [fit diagnostics](example_results/stars_fit_detail.csv). Multipliers scale penalties by `sqrt(log(p)/n)` and `sqrt(log(q)/n)`. Full recomputation runs 30 StARS fits and can take over an hour on one CPU.
@@ -24,4 +23,3 @@ The global row test uses nominal level 0.05. The simultaneous entrywise test tar
 These are encouraging results for a worked example: the alternative has substantial detection and its observed FDP is below 0.20. The null has two row rejections and no formal entrywise discoveries. Its two statistics above the testing cap are recorded as **exploratory cap hits**, not FDR-controlled discoveries. One dataset per condition cannot establish average power, row-test size, or FDR control. The [summary](example_results/full_testing_summary.csv), [alternative metrics](example_results/test_alternative_rep_001_metrics.csv), [null metrics](example_results/test_null_rep_001_metrics.csv), and tuning traces are saved in `example_results/`. Generated RDS checkpoints are ignored under `examples/testing_simulation/results/`.
 
 The shared estimator components are in [vendor](../../vendor/) and [method.R](../../method.R); this example's [pipeline.R](pipeline.R) assembles tuning, estimation, and inference. This wrapper uses 10 StARS subsamples; the archived simulation used 20. Selected lambda 2.5 lies outside the manuscript's `{3,4,5}` grid. This is an executable method example, not an aggregate manuscript reproduction.
-

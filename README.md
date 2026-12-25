@@ -61,7 +61,7 @@ Each example has a `README.md`, `run_example.R`, committed `example_results/`, a
 | [Testing simulation](examples/testing_simulation/README.md) | Adjacent-change testing | K=5 generator, tuning, inference, and summary tables |
 | [MOMS-PI real data](examples/momspi_real_data/README.md) | Real-data analysis | Processed split, fixed-settings fit, and held-out scoring |
 
-Shared estimation and inference code is in `method.R` and `vendor/`. `run_custom_data.R` fits user-supplied matrices; `tests/` contains the FDR threshold check.
+Shared estimation and inference code is in `method.R` and `vendor/`. `run_custom_data.R` fits user-supplied matrices.
 
 The saved K=10 tuning selected lambda **3** and gamma **0.3**. The saved K=5 tuning selected lambda **2.5** and gamma **0.4**. The MOMS-PI fit uses fixed lambda **8** and gamma **0.8**. These are single-example results, not manuscript aggregate tables. The example READMEs document the simulation protocols, saved metrics, and differences from the full manuscript analyses.
 
