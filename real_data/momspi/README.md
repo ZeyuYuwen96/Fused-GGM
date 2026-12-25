@@ -1,4 +1,4 @@
-# MOMS-PI: one fixed split
+# MOMS-PI: 
 
 This is an illustrative real-data run. It uses four visits, 30 predictors, 90 VST-transformed OTU responses.
 
